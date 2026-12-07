@@ -1,0 +1,32 @@
+Downloading map KML...
+WARN no locality: גן משחקים דב בר יקר
+WARN no locality: גן משחקים ברכת אברהם
+WARN no locality: גן משחקים קרני שומרון
+WARN no locality: גן משחקים גבעת הכפירים
+WARN no locality: גן משחקים דוד מרכוס
+WARN no locality: גן משחקים נגיש פריפריה
+WARN no locality: גן משחקים שרונית
+WARN no locality: גן משחקים מגרון
+WARN no locality: גן משחקים המור
+WARN no locality: גן משחקים אלימלך מליז'נסק
+Map points: 545
+Reading project list...
+Projects found: 168
+Projects with a Waze link: 59
+CHECK more than one project for 'פארק הגבורה ע"ש צרנה מוסקוביץ'-שדרות': 63010 (גן טופוגרפי - מגלשה על גבעה) ; 63009 (פארק נינג'ה הגדול בישראל)
+INFO project with Waze but no park within 60m: 79447 גן הדוכיפת באופקים
+INFO project with Waze but no park within 60m: 71323 גן משחקים עם תאורת לד משולבת
+INFO project with Waze but no park within 60m: 74790 מתקן אתגרי מרכזי בגן משחקים
+INFO project with Waze but no park within 60m: 75025 תכנון גן משחקים מעץ רוביניה בחריש
+INFO project with Waze but no park within 60m: 67637 עולם של אתגר ודמיון
+INFO project with Waze but no park within 60m: 75068 גן משחקים לפעוטות בראשון לציון
+INFO project with Waze but no park within 60m: 72650 תכנון גן סיפור עם מתקני כדורים פורחים
+INFO project with Waze but no park within 60m: 69294 גן משחקים על אי פרטי בפלורידה
+INFO project with Waze but no park within 60m: 71105 גן חסידי אומות העולם
+INFO project with Waze but no park within 60m: 71205 גן שכונתי לבוגרים ולפעוטות
+INFO project with Waze but no park within 60m: 65958 רחשי לב - גן משחקים לילדים חולי סרטן
+INFO project with Waze but no park within 60m: 68937 גן משחקים בחוף הצוק הדרומי
+INFO project with Waze but no park within 60m: 71626 גן משחקים עם טירה וגשר חבלים
+INFO project with Waze but no park within 60m: 63035 פארק בר יהודה קריית אונו
+INFO project with Waze but no park within 60m: 73225 גן משחקים לפעוטות עם גבעות גומי
+Done: 545 parks, 83 with project link -> ./parks.json
