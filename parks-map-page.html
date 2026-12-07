@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת גני השעשועים ורשימת הגנים | מתקני פסגות</title>
+<!-- הגופנים של האתר -->
+<link rel="stylesheet" href="https://media.getmood.io/content/fonts/pinghl-medium/pinghl-medium.css">
+<link rel="stylesheet" href="https://media.getmood.io/content/fonts/sunday-bold/sunday-bold-special.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; color: #0f1012; }
+  body { font-family: "PingHL-Medium", Arial, sans-serif; }
+  .pg-page { padding: 0 16px 32px; }
+  .pg-skip { position: absolute; right: 16px; top: -60px; z-index: 10; padding: 10px 18px; border-radius: 50px;
+    background: #0f1012; color: #ffffff; font-family: "Sunday-Bold", Arial, sans-serif; text-decoration: none; }
+  .pg-skip:focus { top: 8px; outline: 3px solid #f4003f; outline-offset: 2px; }
+  .pg-mapwrap { max-width: 1200px; margin: 0 auto; }
+  .pg-mapwrap iframe { display: block; width: 100%; height: 480px; border: 0; border-radius: 12px; }
+  @media (max-width: 767px) { .pg-mapwrap iframe { height: 380px; } }
+</style>
+</head>
+<body>
+<a class="pg-skip" href="#pg-parks">דלג על המפה לרשימת הגנים</a>
+<main class="pg-page">
+  <div class="pg-mapwrap">
+    <iframe title="מפת גני השעשועים של מתקני פסגות" src="https://www.google.com/maps/d/embed?mid=1fTnr0fCYmsVIMcziBSiuzXac2QCm7z0o&amp;ehbc=2E312F" loading="lazy" allowfullscreen></iframe>
+  </div>
+<!--
+  רשימת גני השעשועים של מתקני פסגות — רכיב נגיש להטמעה בעמוד https://www.m-ps.co.il/about/map
+  הנתונים נטענים מהקובץ parks.json שהסנכרון החודשי (sync-parks.ps1) מייצר.
+  יש לעדכן את PG_DATA_URL לכתובת שבה parks.json מוגש באתר.
+  הכפתור "הצגה במפה" ממרכז את המפה המוטמעת בעמוד (PG_MAP_SELECTOR) על הגן ומגלגל אליה.
+  כל העיצוב תחום בתוך #pg-parks ולא משפיע על שאר האתר.
+-->
+<style>
+#pg-parks {
+  /* בסיס שקט: שחור, אפורים ולבן. צבעי הלוגו מופיעים רק כנגיעות */
+  --pg-text: #0f1012;
+  --pg-muted: #5b616b;
+  --pg-line: #e6e7ea;
+  --pg-hover: #f6f6f7;
+  --pg-white: #ffffff;
+  --pg-red: #f4003f;
+  --pg-red-dark: #c70033;
+  --pg-blue: #00b0df;
+  --pg-yellow: #ffc600;
+  --pg-green: #92cc00;
+  --pg-head: "Sunday-Bold", "PingHL-Medium", Arial, sans-serif;
+  --pg-body: "PingHL-Medium", Arial, sans-serif;
+  direction: rtl; text-align: right; color: var(--pg-text); background: var(--pg-white);
+  font-family: var(--pg-body); font-size: 16px; line-height: 1.6;
+  max-width: 900px; margin: 56px auto 0;
+}
+#pg-parks *, #pg-parks *::before, #pg-parks *::after { box-sizing: border-box; }
+#pg-parks h2, #pg-parks h3, #pg-parks p, #pg-parks ul, #pg-parks fieldset, #pg-parks legend { margin: 0; padding: 0; }
+#pg-parks ul { list-style: none; }
+#pg-parks :focus-visible { outline: 3px solid var(--pg-text); outline-offset: 3px; }
+#pg-parks .pg-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* כותרת, עם פס קטן בארבעת צבעי הלוגו */
+#pg-parks .pg-title { font-family: var(--pg-head); font-weight: 500; font-size: 32px; line-height: 1.2; }
+#pg-parks .pg-brandbar { display: flex; gap: 4px; margin: 12px 0 14px; }
+#pg-parks .pg-brandbar i { width: 18px; height: 4px; border-radius: 4px; }
+#pg-parks .pg-intro { color: var(--pg-muted); max-width: 62ch; }
+#pg-parks .pg-updated { color: var(--pg-muted); font-size: 14px; margin-top: 4px; }
+
+/* חיפוש וסינון */
+#pg-parks .pg-tools { display: grid; gap: 10px; margin-top: 24px; }
+#pg-parks .pg-search { position: relative; }
+#pg-parks .pg-search input { width: 100%; font: inherit; font-size: 17px; color: var(--pg-text); background: var(--pg-white);
+  min-height: 54px; padding: 10px 52px 10px 22px; border: 1px solid #8a8f98; border-radius: 50px; }
+#pg-parks .pg-search input::placeholder { color: #6b7079; }
+#pg-parks .pg-search svg { position: absolute; top: 50%; right: 20px; width: 18px; height: 18px; transform: translateY(-50%); color: var(--pg-muted); pointer-events: none; }
+#pg-parks .pg-filters { border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; color: var(--pg-muted); }
+#pg-parks .pg-filters legend { float: right; width: auto; border: 0; font-family: var(--pg-body); font-size: 15px; line-height: 44px; color: var(--pg-muted); margin: 0; margin-inline-end: 6px; }
+#pg-parks .pg-filters label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; font-weight: 400; font-size: 15px; color: var(--pg-text); cursor: pointer; }
+#pg-parks .pg-filters input { width: 20px; height: 20px; margin: 0; accent-color: var(--pg-text); }
+
+/* אותיות */
+#pg-parks .pg-letters { margin-top: 18px; border-bottom: 1px solid var(--pg-line); }
+#pg-parks .pg-letters ul { display: flex; flex-wrap: wrap; gap: 2px; }
+#pg-parks .pg-letters button { min-width: 40px; height: 44px; padding: 0 8px; margin: 0; border: 0; border-bottom: 3px solid transparent; background: none;
+  font-family: var(--pg-head); font-size: 18px; color: var(--pg-text); cursor: pointer; }
+#pg-parks .pg-letters button:hover { background: var(--pg-hover); }
+#pg-parks .pg-letters button[aria-pressed="true"] { border-bottom-color: var(--pg-red); }
+#pg-parks .pg-letters button:disabled { color: #a3a7ae; cursor: default; background: none; }
+#pg-parks .pg-letters .pg-all { font-size: 15px; padding: 0 12px; }
+#pg-parks .pg-status { margin: 14px 0 4px; font-size: 15px; color: var(--pg-muted); min-height: 1.6em; }
+
+/* יישובים */
+#pg-parks .pg-group-h { font-family: var(--pg-head); font-weight: 500; font-size: 15px; color: var(--pg-muted); padding: 18px 4px 4px; }
+#pg-parks .pg-city { border-bottom: 1px solid var(--pg-line); scroll-margin-top: 110px; }
+#pg-parks .pg-city-h { margin: 0; font-size: inherit; font-weight: inherit; }
+#pg-parks .pg-city-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 4px; margin: 0;
+  border: 0; background: none; font: inherit; color: var(--pg-text); text-align: right; cursor: pointer; }
+#pg-parks .pg-city-btn:hover { background: var(--pg-hover); }
+#pg-parks .pg-city-name { font-family: var(--pg-head); font-size: 19px; }
+#pg-parks .pg-count { color: var(--pg-muted); font-size: 14px; }
+#pg-parks .pg-chev { margin-inline-start: auto; display: inline-grid; place-items: center; width: 32px; height: 32px; color: var(--pg-text); }
+#pg-parks .pg-chev svg { width: 14px; height: 14px; }
+#pg-parks .pg-city-btn[aria-expanded="true"] .pg-chev { transform: rotate(180deg); }
+#pg-parks .pg-city-panel { padding: 0 0 16px; }
+
+/* גן */
+#pg-parks .pg-parklist { display: grid; gap: 8px; }
+#pg-parks .pg-park { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 20px;
+  padding: 14px 18px; border: 1px solid var(--pg-line); border-radius: 14px; background: var(--pg-white); }
+#pg-parks .pg-park-main { min-width: 0; display: grid; gap: 4px; }
+#pg-parks .pg-park-name { font-family: var(--pg-head); font-size: 17px; line-height: 1.35; }
+#pg-parks .pg-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+#pg-parks .pg-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--pg-muted); }
+#pg-parks .pg-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pg-dot); }
+#pg-parks .pg-tag-rec { --pg-dot: var(--pg-green); color: var(--pg-text); }
+#pg-parks .pg-tag-access { --pg-dot: var(--pg-blue); }
+#pg-parks .pg-tag-year { --pg-dot: var(--pg-yellow); }
+#pg-parks .pg-details { color: var(--pg-muted); font-size: 14px; overflow-wrap: anywhere; }
+#pg-parks .pg-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#pg-parks .pg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 50px;
+  font-family: var(--pg-head); font-size: 15px; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  color: var(--pg-text); background: var(--pg-white); border: 1px solid #b9bcc2; cursor: pointer; }
+#pg-parks .pg-btn:hover { border-color: var(--pg-text); background: var(--pg-hover); }
+#pg-parks .pg-btn-proj { background: var(--pg-red); border-color: var(--pg-red); color: var(--pg-white); font-size: 19px; }
+#pg-parks .pg-btn-proj:hover { background: var(--pg-red-dark); border-color: var(--pg-red-dark); }
+#pg-parks .pg-empty, #pg-parks .pg-error { padding: 32px 0; text-align: center; color: var(--pg-muted); font-size: 17px; }
+#pg-parks [hidden] { display: none !important; }
+
+@media (max-width: 767px) {
+  #pg-parks { margin-top: 40px; }
+  #pg-parks .pg-title { font-size: 26px; }
+  #pg-parks .pg-park { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  #pg-parks .pg-letters button { min-width: 36px; font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pg-parks .pg-chev { transition: transform .2s ease; }
+  #pg-parks .pg-city-panel:not([hidden]) { animation: pg-in .2s ease-out; }
+  @keyframes pg-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (forced-colors: active) { #pg-parks .pg-btn, #pg-parks .pg-letters button[aria-pressed="true"] { border: 1px solid; } }
+</style>
+
+<section id="pg-parks" lang="he" dir="rtl" aria-labelledby="pg-title">
+  <h2 class="pg-title" id="pg-title">רשימת הגנים לפי יישוב</h2>
+  <div class="pg-brandbar" aria-hidden="true"><i style="background:#f4003f"></i><i style="background:#00b0df"></i><i style="background:#ffc600"></i><i style="background:#92cc00"></i></div>
+  <p class="pg-intro">בחרו אות או חפשו יישוב, ולחצו על היישוב כדי לראות את הגנים בו.</p>
+  <p class="pg-updated" id="pg-updated"></p>
+
+  <div class="pg-tools">
+    <div class="pg-search">
+      <label for="pg-q" class="pg-sr">חיפוש לפי יישוב או שם גן</label>
+      <input id="pg-q" type="search" autocomplete="off" placeholder="חיפוש לפי יישוב או שם גן" aria-describedby="pg-status">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5L19 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <fieldset class="pg-filters">
+      <legend>הצגת:</legend>
+      <label><input type="checkbox" id="pg-f-rec"> מומלצים במיוחד</label>
+      <label><input type="checkbox" id="pg-f-access"> גנים נגישים</label>
+      <label><input type="checkbox" id="pg-f-waze"> עם ניווט בוויז</label>
+    </fieldset>
+  </div>
+
+  <nav class="pg-letters" aria-label="בחירת יישובים לפי אות"><ul id="pg-letters"></ul></nav>
+  <p class="pg-status" id="pg-status" role="status" aria-live="polite">טוען את רשימת הגנים…</p>
+  <div id="pg-list" aria-busy="true"></div>
+  <p class="pg-empty" id="pg-empty" hidden>לא נמצאו גנים. נסו מילת חיפוש אחרת או בטלו את הסינון.</p>
+  <p class="pg-error" id="pg-error" hidden>לא הצלחנו לטעון את רשימת הגנים. אפשר לחפש את הגנים במפה שלמעלה, או לנסות לרענן את העמוד.</p>
+</section>
+
+<script>
+(function () {
+  /* כתובת קובץ הנתונים שהסנכרון החודשי מייצר */
+  var PG_DATA_URL = "parks.json";
+  /* המפה המוטמעת בעמוד */
+  var PG_MAP_SELECTOR = 'iframe[src*="google.com/maps/d/"]';
+  var PG_MAP_ZOOM = 17;
+
+  var root = document.getElementById("pg-parks");
+  if (!root) return;
+  var ABC = "אבגדהוזחטיכלמנסעפצקרשת".split("");
+  var FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+  var coll = new Intl.Collator("he");
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function norm(s) { return String(s).toLowerCase().replace(/["'״׳\-–,.()]/g, " ").replace(/יי/g, "י").replace(/וו/g, "ו").replace(/\s+/g, " ").trim(); }
+  function letterOf(c) { var ch = String(c).trim().charAt(0); return FIN[ch] || ch; }
+  function heDate(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? (+p[2]) + "." + (+p[1]) + "." + p[0] : ""; }
+
+  var DATA = [], list = $("pg-list"), status = $("pg-status"), timer = null, opened = {}, letterHas = {};
+  var current = null; /* האות שנבחרה; null = הכול */
+  var q = $("pg-q"), fA = $("pg-f-access"), fR = $("pg-f-rec"), fW = $("pg-f-waze");
+  var mapFrame = document.querySelector(PG_MAP_SELECTOR);
+  var CHEV = '<span class="pg-chev" aria-hidden="true"><svg viewBox="0 0 14 14" focusable="false"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+  function build(payload) {
+    DATA = (payload && payload.parks) || [];
+    if (payload && payload.updated) $("pg-updated").textContent = "עודכן לאחרונה ב-" + heDate(payload.updated);
+    DATA.forEach(function (p) {
+      p.d = (p.d || "").replace(/(^|·\s*)(גן )?מומלץ במיוחד!?\s*/g, "$1").replace(/^\s*·\s*/, "").trim();
+      p.access = /נגיש/.test(p.n + " " + p.d);
+      p.rec = !!p.pr;   /* מומלץ במיוחד = גן שיש לו עמוד פרויקט באתר */
+      p.key = norm(p.c + " " + p.n + " " + p.d);
+    });
+    var cities = {};
+    DATA.forEach(function (p) { (cities[p.c] = cities[p.c] || []).push(p); });
+    var names = Object.keys(cities).sort(coll.compare);
+
+    var html = "", cid = 0, lastL = "";
+    names.forEach(function (c) {
+      var l = letterOf(c), parks = cities[c].sort(function (a, b) { return coll.compare(a.n, b.n); });
+      letterHas[l] = 1;
+      if (l !== lastL) { html += '<h3 class="pg-group-h" data-letter="' + l + '">' + l + '</h3>'; lastL = l; }
+      cid++;
+      var cnt = parks.length === 1 ? "גן אחד" : parks.length + " גנים";
+      html += '<div class="pg-city" data-city="' + cid + '" data-letter="' + l + '"><h4 class="pg-city-h">' +
+        '<button type="button" class="pg-city-btn" id="pg-C-' + cid + '" aria-expanded="false" aria-controls="pg-CP-' + cid + '">' +
+        '<span class="pg-city-name">' + esc(c) + '</span> <span class="pg-count">' + cnt + '</span>' + CHEV + '</button></h4>' +
+        '<div class="pg-city-panel" id="pg-CP-' + cid + '" role="region" aria-labelledby="pg-C-' + cid + '" hidden><ul class="pg-parklist">';
+      parks.forEach(function (p, i) {
+        p.el = "pg-p-" + cid + "-" + i; p.cityId = cid; p.idx = DATA.indexOf(p);
+        var where = esc(p.n) + ", " + esc(c), tags = "", acts = "";
+        if (p.rec) tags += '<li class="pg-tag pg-tag-rec">מומלץ במיוחד</li>';
+        if (p.access) tags += '<li class="pg-tag pg-tag-access">נגיש</li>';
+        if (p.y) tags += '<li class="pg-tag pg-tag-year">הוקם ב-' + esc(p.y) + '</li>';
+        if (p.pr) acts += '<a class="pg-btn pg-btn-proj" href="' + esc(p.pr) + '">על הפרויקט<span class="pg-sr"> ' + where + '</span></a>';
+        if (p.w) acts += '<a class="pg-btn pg-btn-waze" href="' + esc(p.w) + '" target="_blank" rel="noopener">ניווט בוויז<span class="pg-sr"> אל ' + where + ' (נפתח בחלון חדש)</span></a>';
+        if (p.lat) acts += mapFrame
+          ? '<button type="button" class="pg-btn pg-map" data-i="' + p.idx + '">הצגה במפה<span class="pg-sr"> של ' + where + ', במפה שבראש העמוד</span></button>'
+          : '<a class="pg-btn" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">הצגה במפה<span class="pg-sr"> של ' + where + ' (נפתח בחלון חדש)</span></a>';
+        html += '<li class="pg-park" id="' + p.el + '"><div class="pg-park-main"><span class="pg-park-name">' + esc(p.n) + '</span>' +
+          (tags ? '<ul class="pg-tags" aria-label="מאפיינים">' + tags + '</ul>' : "") +
+          (p.d ? '<p class="pg-details">' + esc(p.d) + '</p>' : "") + '</div>' +
+          (acts ? '<div class="pg-actions">' + acts + '</div>' : "") + '</li>';
+      });
+      html += '</ul></div></div>';
+    });
+    list.innerHTML = html;
+    list.removeAttribute("aria-busy");
+
+    current = ABC.filter(function (l) { return letterHas[l]; })[0] || null;
+    [q, fA, fR, fW].forEach(function (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); });
+    list.addEventListener("click", onListClick);
+    $("pg-letters").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button") : null; if (!b || b.disabled) return;
+      current = b.getAttribute("data-l") || null;
+      if (q.value) q.value = "";
+      apply(true);
+    });
+    apply(true);
+  }
+
+  function onListClick(e) {
+    var b = e.target.closest ? e.target.closest("button") : null; if (!b) return;
+    if (b.classList.contains("pg-city-btn")) {
+      var id = b.id.replace("pg-C-", ""), now = b.getAttribute("aria-expanded") !== "true";
+      opened[id] = now; setOpen(id, now);
+    } else if (b.classList.contains("pg-map")) {
+      showOnMap(DATA[+b.getAttribute("data-i")]);
+    }
+  }
+
+  /* הצגת גן במפה שבראש העמוד: ממרכזים את המפה על הגן ומגלגלים אליה */
+  function showOnMap(p) {
+    if (!mapFrame || !p) return;
+    var src = mapFrame.getAttribute("src").replace(/([?&])(ll|z)=[^&]*/g, "$1").replace(/[?&]+$/, "").replace(/&&+/g, "&");
+    src += (src.indexOf("?") > -1 ? "&" : "?") + "ll=" + p.lat + "%2C" + p.lon + "&z=" + PG_MAP_ZOOM;
+    mapFrame.setAttribute("src", src);
+    if (window.parent !== window) {
+      /* כשהעמוד מוטמע כאייפריים: העמוד המארח גולל אל המפה */
+      try { window.parent.postMessage({ type: "pg-scroll", top: Math.round(mapFrame.getBoundingClientRect().top + window.scrollY) }, "*"); } catch (e) {}
+    } else {
+      mapFrame.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    status.textContent = "המפה שבראש העמוד מציגה עכשיו את " + p.n + ", " + p.c;
+  }
+
+  function setOpen(id, open) {
+    var b = $("pg-C-" + id), panel = $("pg-CP-" + id); if (!b) return;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.hidden = !open;
+  }
+
+  function apply(fromLetter) {
+    var words = norm(q.value).split(" ").filter(Boolean), searching = words.length > 0;
+    var filtersOn = fA.checked || fR.checked || fW.checked;
+    var scope = searching ? null : current;   /* בחיפוש מחפשים בכל האותיות */
+    var shown = 0, cityOn = {}, letterOn = {}, anyLetter = {};
+    DATA.forEach(function (p) {
+      var ok = words.every(function (w) { return p.key.indexOf(w) > -1; }) &&
+        (!fA.checked || p.access) && (!fR.checked || p.rec) && (!fW.checked || p.w);
+      if (ok) anyLetter[letterOf(p.c)] = 1;
+      ok = ok && (!scope || letterOf(p.c) === scope);
+      $(p.el).hidden = !ok;
+      if (ok) { shown++; cityOn[p.cityId] = 1; letterOn[letterOf(p.c)] = 1; }
+    });
+    var autoOpen = searching || filtersOn;
+    list.querySelectorAll(".pg-city").forEach(function (s) {
+      var id = s.getAttribute("data-city");
+      s.hidden = !cityOn[id];
+      setOpen(id, autoOpen ? !!cityOn[id] : !!opened[id]);
+    });
+    list.querySelectorAll(".pg-group-h").forEach(function (h) {
+      h.hidden = !letterOn[h.getAttribute("data-letter")] || !!scope;  /* כותרת אות רק כשמוצגות כמה אותיות */
+    });
+    var sel = searching ? "" : (current || "");
+    $("pg-letters").innerHTML = '<li><button type="button" class="pg-all" data-l="" aria-pressed="' + (sel === "" ? "true" : "false") + '">הכול</button></li>' +
+      ABC.map(function (l) {
+        var dis = !anyLetter[l];
+        return '<li><button type="button" data-l="' + l + '" aria-pressed="' + (sel === l ? "true" : "false") + '"' + (dis ? ' disabled aria-label="' + l + ', אין יישובים"' : "") + '>' + l + '</button></li>';
+      }).join("");
+    $("pg-empty").hidden = shown > 0;
+    var nc = Object.keys(cityOn).length;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var where = scope ? " באות " + scope : "";
+      var cities = nc === 1 ? "יישוב אחד" : nc + " יישובים";
+      var inCities = nc === 1 ? "ביישוב אחד" : "ב-" + nc + " יישובים";
+      var parks = shown === 1 ? "גן אחד" : shown + " גנים";
+      status.textContent = shown === 0 ? "לא נמצאו גנים" + where
+        : (searching || filtersOn ? "נמצאו " + parks + " " + inCities + where : cities + where + ", " + parks);
+    }, fromLetter === true ? 0 : 450);
+  }
+
+  function fail() { list.removeAttribute("aria-busy"); status.textContent = ""; $("pg-error").hidden = false; }
+  if (window.PG_PARKS_DATA) { build(window.PG_PARKS_DATA); return; }
+  fetch(PG_DATA_URL, { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(build).catch(fail);
+})();
+</script>
+
+</main>
+<script>
+/* שליחת גובה העמוד לעמוד המארח, כדי שהאייפריים יתאים את עצמו לתוכן בלי גלילה כפולה */
+(function () {
+  if (window.parent === window) return;
+  var last = 0;
+  function send() {
+    /* גובה התוכן עצמו (לא גובה החלון), כדי שהאייפריים יוכל גם להתכווץ */
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h !== last) { last = h; try { window.parent.postMessage({ type: "pg-height", height: h }, "*"); } catch (e) {} }
+  }
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  window.addEventListener("load", send);
+  setInterval(send, 1000);
+  send();
+})();
+</script>
+</body>
+</html>

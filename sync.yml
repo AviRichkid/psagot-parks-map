@@ -1,0 +1,28 @@
+name: Monthly parks sync
+on:
+  schedule:
+    - cron: '0 1 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run sync
+        shell: pwsh
+        run: ./sync-parks.ps1 -OutDir .
+      - name: Commit changes
+        run: |
+          git config user.name "parks-sync"
+          git config user.email "parks-sync@users.noreply.github.com"
+          git add parks.json sync-log.txt
+          git diff --cached --quiet || git commit -m "Monthly parks sync"
+          git push
+      - name: Trigger Pages build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
