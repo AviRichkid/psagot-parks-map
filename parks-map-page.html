@@ -263,11 +263,12 @@
     var src = mapFrame.getAttribute("src").replace(/([?&])(ll|z)=[^&]*/g, "$1").replace(/[?&]+$/, "").replace(/&&+/g, "&");
     src += (src.indexOf("?") > -1 ? "&" : "?") + "ll=" + p.lat + "%2C" + p.lon + "&z=" + PG_MAP_ZOOM;
     mapFrame.setAttribute("src", src);
+    /* גלילה אל המפה: scrollIntoView מגלגל גם את העמוד המארח כשהעמוד מוטמע כאייפריים, בלי צורך בקוד בעמוד המארח */
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { mapFrame.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) { mapFrame.scrollIntoView(); }
     if (window.parent !== window) {
-      /* כשהעמוד מוטמע כאייפריים: העמוד המארח גולל אל המפה */
+      /* בנוסף, אם בעמוד המארח יש את קוד ההטמעה, הוא גולל עם מרווח מתחת לתפריט הקבוע */
       try { window.parent.postMessage({ type: "pg-scroll", top: Math.round(mapFrame.getBoundingClientRect().top + window.scrollY) }, "*"); } catch (e) {}
-    } else {
-      mapFrame.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
     status.textContent = "המפה שבראש העמוד מציגה עכשיו את " + p.n + ", " + p.c;
   }
