@@ -9,7 +9,7 @@ WARN no locality: גן משחקים שרונית
 WARN no locality: גן משחקים מגרון
 WARN no locality: גן משחקים המור
 WARN no locality: גן משחקים אלימלך מליז'נסק
-Map points: 545
+Map points: 551
 Reading project list...
 Projects found: 168
 Projects with a Waze link: 59
@@ -29,4 +29,4 @@ INFO project with Waze but no park within 60m: 68937 גן משחקים בחוף 
 INFO project with Waze but no park within 60m: 71626 גן משחקים עם טירה וגשר חבלים
 INFO project with Waze but no park within 60m: 63035 פארק בר יהודה קריית אונו
 INFO project with Waze but no park within 60m: 73225 גן משחקים לפעוטות עם גבעות גומי
-Done: 545 parks, 83 with project link -> ./parks.json
+Done: 551 parks, 84 with project link -> ./parks.json
