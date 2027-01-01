@@ -11,7 +11,7 @@ WARN no locality: גן משחקים המור
 WARN no locality: גן משחקים אלימלך מליז'נסק
 Map points: 551
 Reading project list...
-Projects found: 168
+Projects found: 170
 Projects with a Waze link: 59
 CHECK more than one project for 'פארק הגבורה ע"ש צרנה מוסקוביץ'-שדרות': 63010 (גן טופוגרפי - מגלשה על גבעה) ; 63009 (פארק נינג'ה הגדול בישראל)
 INFO project with Waze but no park within 60m: 79447 גן הדוכיפת באופקים
